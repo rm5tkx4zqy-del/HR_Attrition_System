@@ -1,0 +1,25 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*.csv
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+reports/*.json
+!reports/README.md
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.log
+*.tmp
+# System files
+.DS_Store
+Thumbs.db
+
+# Additional cache
+.mypy_cache/
+.ruff_cache/

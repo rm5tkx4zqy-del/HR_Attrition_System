@@ -1,0 +1,5 @@
+﻿Модель,Лучшая оценка CV,Параметры,"Время подбора, с",Количество проверенных комбинаций
+Логистическая регрессия,0.5483337832142333,"{'classifier__l1_ratio': 0.0, 'classifier__class_weight': None, 'classifier__C': 0.5}",15.65952599991579,6
+Градиентный бустинг,0.4622509833777439,"{'classifier__subsample': 1.0, 'classifier__n_estimators': 220, 'classifier__min_samples_leaf': 6, 'classifier__max_depth': 3, 'classifier__learning_rate': 0.08}",7.612241399940103,6
+Случайный лес,0.4590224363924669,"{'classifier__n_estimators': 150, 'classifier__min_samples_split': 6, 'classifier__min_samples_leaf': 3, 'classifier__max_features': 'sqrt', 'classifier__max_depth': 3, 'classifier__class_weight': 'balanced_subsample'}",11.93160279991571,6
+Нейронная сеть MLP,0.325857654889913,"{'classifier__max_iter': 300, 'classifier__learning_rate_init': 0.0005, 'classifier__hidden_layer_sizes': (64,), 'classifier__alpha': 0.001, 'classifier__activation': 'tanh'}",2.651335099944845,6

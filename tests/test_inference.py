@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from src.inference import predict_dataframe, probability_category
+from src.preprocessing import prepare_training_data
 
 
 class FixedProbabilityModel:
@@ -35,3 +36,18 @@ def test_prediction_adds_result_columns():
     assert "Прогноз класса" in result.columns
     assert "Демонстрационная категория" in result.columns
     assert result["Прогноз класса"].tolist() == ["Attrition=Yes", "Attrition=Yes"]
+
+
+def test_prediction_accepts_original_hr_dataset_and_builds_engineered_features(
+    sample_hr_data,
+):
+    feature_frame, _, _ = prepare_training_data(sample_hr_data)
+    incoming = sample_hr_data.drop(columns=["Attrition"])
+    result = predict_dataframe(
+        FixedProbabilityModel(),
+        incoming,
+        feature_frame.columns,
+        threshold=0.5,
+    )
+    assert len(result) == len(incoming)
+    assert "Прогноз класса" in result.columns

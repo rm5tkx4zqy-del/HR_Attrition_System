@@ -1,3 +1,7 @@
+# Автор: Корзинов Егор Юрьевич
+# Тема ВКР: «Разработка интеллектуальной системы для выявления сотрудников склонных к увольнению»
+# Назначение: точка входа для запуска Streamlit-приложения.
+
 from pathlib import Path
 import subprocess
 import sys
@@ -11,8 +15,6 @@ def main():
         "streamlit",
         "run",
         str(project_dir / "app.py"),
-        "--server.headless",
-        "true",
     ]
     try:
         subprocess.run(command, cwd=project_dir, check=False)

@@ -5,11 +5,13 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 data/raw/*.csv
+!data/raw/ibm_hr_attrition.csv
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 reports/*.json
 !reports/README.md
+!reports/split_indices.json
 .env
 .env.*
 !.env.example
@@ -23,3 +25,13 @@ Thumbs.db
 # Additional cache
 .mypy_cache/
 .ruff_cache/
+# Локальная база данных приложения и пользовательские данные
+*.sqlite3
+*.db
+
+# Пустая схема БД включается в проект; рабочая БД остаётся локальной.
+!data/processed/hr_attrition_schema.sqlite3
+
+# Новые версии моделей формируются локально при обучении
+models/versions/*
+!models/versions/.gitkeep
